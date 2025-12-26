@@ -76,5 +76,3 @@ resource "aws_vpc" "datacenter_vpc" {
     Name = "datacenter-vpc"
   }
 }
-  }
- }
