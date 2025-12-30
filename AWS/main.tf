@@ -1,21 +1,3 @@
-#Creacion de par claves en AWS a traves de terraform
-
-resource "tls_private_key" "rsa" {
-       algorithm = "RSA"
-       rsa_bits = 4096
-}
-
-resource "local_file" "private_key_file" {
-  content  = tls_private_key.rsa.private_key_pem
-  filename = "/home/bob/xfusion-kp.pem"
-  file_permission = "0600"
-}
-
-resource "aws_key_pair" "xfusion-kp" {
-  key_name   = "xfusion-kp"
-  public_key = tls_private_key.rsa.public_key_openssh
-}
-
 #Grupo de seguridad de red
 
 resource "aws_security_group" "nsg_rules" {
