@@ -32,3 +32,21 @@ resource "aws_ami_from_instance" "templateami" {
   name               = "datacenter-ec2-ami"
   source_instance_id = aws_instance.ec2.id
 }
+
+#Creation EBS
+resource "aws_ebs_volume" "elastic" {
+  availability_zone = "us-east-1"
+  size              = 2
+  type              = "gp3"
+  tags = {
+    Name = "xfusion-volume"
+  }
+}
+
+# Attach EBS
+resource "aws_volume_attachment" "ebs_attach" {
+  device_name = "/dev/sdh"
+  volume_id   = aws_ebs_volume.elastic.id
+  instance_id = aws_instance.ec2.id
+}
+
