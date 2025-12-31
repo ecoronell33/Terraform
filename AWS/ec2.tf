@@ -50,3 +50,12 @@ resource "aws_volume_attachment" "ebs_attach" {
   instance_id = aws_instance.ec2.id
 }
 
+#Create Snapshot
+resource "aws_ebs_snapshot" "k8s_snapshot" {
+  volume_id = aws_ebs_volume.k8s_volume.id
+  description = "Xfusion Snapshot"
+
+  tags = {
+    Name = "xfusion-vol-ss"
+  }
+}
