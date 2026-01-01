@@ -35,7 +35,7 @@ resource "aws_ami_from_instance" "templateami" {
 
 #Creation EBS
 resource "aws_ebs_volume" "elastic" {
-  availability_zone = "us-east-1"
+  availability_zone = "us-east-1a"
   size              = 2
   type              = "gp3"
   tags = {
