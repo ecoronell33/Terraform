@@ -36,7 +36,8 @@ resource "aws_vpc" "vpc_produccion" {
    Name = "nautilus-vpc"
   }
  }
-en aws el tags toma el nombre de la VPC
+
+#en aws el tags toma el nombre de la VPC
 
 #Create VPC con CIDR
 
