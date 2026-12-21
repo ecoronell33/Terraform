@@ -4,3 +4,5 @@ terraform {
     storage_account_name = "tfstatelab1"
     container_name = "tf-state"
     key = "terraform_state"
+  }
+}
